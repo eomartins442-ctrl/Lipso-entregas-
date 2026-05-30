@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lipso Entregas - Sistema de Entregas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Lipso Entregas</h1>
+            <p>Solicite sua entrega agora mesmo</p>
+        </div>
+
+        <form onsubmit="enviarWhatsapp(); return false;">
+
+            <div>
+                <label>Nome Completo</label>
+                <input type="text" id="nome" required>
+            </div>
+
+            <div>
+                <label>Telefone</label>
+                <input type="text" id="telefone" required>
+            </div>
+
+            <div>
+                <label>Cidade de Coleta</label>
+                <input type="text" id="origem" required>
+            </div>
+
+            <div>
+                <label>Cidade de Entrega</label>
+                <input type="text" id="destino" required>
+            </div>
+
+            <div>
+                <label>Tipo de Serviço</label>
+                <select id="servico">
+                    <option>Entrega de Marmita</option>
+                    <option>Lanche</option>
+                    <option>Fast Food</option>
+                    <option>Corrida Urbana</option>
+                    <option>Uber</option>
+                    <option>Passeio</option>
+                    <option>Mercado</option>
+                    <option>Farmácia</option>
+                    <option>Documento</option>
+                    <option>Encomenda</option>
+                    <option>Pequena Carga</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Forma de Pagamento</label>
+                <select id="pagamento">
+                    <option>PIX</option>
+                    <option>Dinheiro</option>
+                    <option>Cartão Débito</option>
+                    <option>Cartão Crédito</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Descrição do Pedido</label>
+                <textarea id="descricao"></textarea>
+            </div>
+
+            <div>
+                <label>Observações</label>
+                <textarea id="obs"></textarea>
+            </div>
+
+            <button type="submit">
+                🚀 Solicitar Entrega
+            </button>
+
+        </form>
+    </div>
+
+    <script>
+        function enviarWhatsapp(){
+
+            let nome = document.getElementById('nome').value;
+            let telefone = document.getElementById('telefone').value;
+            let origem = document.getElementById('origem').value;
+            let destino = document.getElementById('destino').value;
+            let servico = document.getElementById('servico').value;
+            let pagamento = document.getElementById('pagamento').value;
+            let descricao = document.getElementById('descricao').value;
+            let obs = document.getElementById('obs').value;
+
+            let mensagem =
+            `🚀 NOVA SOLICITAÇÃO - LIPSO ENTREGAS
+
+👤 Nome: ${nome}
+📞 Telefone: ${telefone}
+
+📍 Local de Coleta: ${origem}
+📍 Local de Entrega: ${destino}
+
+📦 Serviço: ${servico}
+
+💳 Forma de Pagamento: ${pagamento}
+
+📝 Descrição:
+${descricao}
+
+📌 Observações:
+${obs}`;
+
+            let url =
+            "https://wa.me/5531990674764?text=" +
+            encodeURIComponent(mensagem);
+
+            window.open(url,'_blank');
+        }
+    </script>
+</body>
+</html>
